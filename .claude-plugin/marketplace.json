@@ -1,0 +1,7 @@
+{
+  "name": "local",
+  "owner": { "name": "local" },
+  "plugins": [
+    { "name": "shunt-haiku", "source": "./plugins/shunt-haiku", "description": "Delegate leitura de arquivos grandes e boilerplate pro Haiku (adaptado do spotify/shunt)." }
+  ]
+}

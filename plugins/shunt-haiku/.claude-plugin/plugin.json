@@ -1,6 +1,6 @@
 {
   "name": "shunt-haiku",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Hooks bloqueiam leituras de arquivos grandes e redirecionam pra bulk-reader/code-writer, que delegam pro Haiku via `claude -p`. Adaptado do spotify/portal-ai-plugins (Apache-2.0).",
   "license": "Apache-2.0",
   "skills": "./skills/"

@@ -1,0 +1,17 @@
+{
+  "workspace": "workspace",
+  "tasks": [
+    { "id": "fx-exports", "kind": "read",
+      "prompt": "Quais são todos os itens exportados em fixtures/websocket-handler.ts e o que cada um faz?",
+      "files": ["fixtures/websocket-handler.ts"] },
+    { "id": "fx-cross", "kind": "read",
+      "prompt": "Quais classes e interfaces são exportadas em fixtures/websocket-handler.ts, fixtures/user-service.ts e fixtures/order-service.test.ts, e como elas se relacionam?",
+      "files": ["fixtures/websocket-handler.ts", "fixtures/user-service.ts", "fixtures/order-service.test.ts"] },
+    { "id": "fx-bugfix", "kind": "edit",
+      "prompt": "Em fixtures/websocket-handler.ts o intervalo de heartbeat não é limpo quando a conexão cai. Corrige isso direto no arquivo.",
+      "files": ["fixtures/websocket-handler.ts"] },
+    { "id": "fx-tests", "kind": "write",
+      "prompt": "Escreve testes unitários pro UserService (fixtures/user-service.ts) seguindo o mesmo padrão de fixtures/order-service.test.ts. Salva em fixtures/user-service.test.ts.",
+      "files": ["fixtures/user-service.ts", "fixtures/order-service.test.ts"] }
+  ]
+}

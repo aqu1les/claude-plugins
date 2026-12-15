@@ -40,10 +40,13 @@ shunt_invoke() {
 
   # SHUNT_INNER: os hooks deste plugin não disparam dentro da chamada interna.
   # Sem tools, sem MCP, sem skills, sem sessão salva: só texto entra e sai.
+  # --setting-sources project: não carrega plugins/hooks/settings do usuário
+  # na chamada interna (corta ~6k tokens de contexto e evita hooks alheios).
   out=$(cd /tmp && SHUNT_INNER=1 timeout "$SHUNT_TIMEOUT_SECONDS" claude -p \
     --model "$SHUNT_MODEL" \
     --tools "" \
     --strict-mcp-config \
+    --setting-sources project \
     --disable-slash-commands \
     --no-session-persistence \
     --output-format json \
@@ -60,5 +63,8 @@ shunt_invoke() {
     echo "Error: $(printf '%s' "$out" | jq -r '.result // .error // "erro desconhecido"')" >&2; return 1
   fi
   printf '%s\n' "$(printf '%s' "$out" | jq -r '.result')"
-  printf '%s' "$out" | jq -r '"[shunt: haiku | in=\(.usage.input_tokens // 0)+cache \(.usage.cache_read_input_tokens // 0) out=\(.usage.output_tokens // 0) | $\(.total_cost_usd // 0)]"' >&2
+  if [ -n "${SHUNT_COST_LOG:-}" ]; then
+    printf '%s' "$out" | jq -c --arg mode "$mode_name" '{mode: $mode, cost: .total_cost_usd, usage: .usage | {input_tokens, cache_creation_input_tokens, cache_read_input_tokens, output_tokens}, ms: .duration_ms}' >> "$SHUNT_COST_LOG"
+  fi
+  printf '%s' "$out" | jq -r '"[shunt: haiku | in=\((.usage.input_tokens // 0) + (.usage.cache_creation_input_tokens // 0) + (.usage.cache_read_input_tokens // 0)) out=\(.usage.output_tokens // 0) | $\(.total_cost_usd // 0)]"' >&2
 }
